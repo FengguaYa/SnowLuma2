@@ -4,6 +4,10 @@ on:
   push:
     tags:
       - 'v*'
+  # Manual (re)run for a tag, e.g. when a release build failed or when the tag
+  # already existed before the workflow was enabled on a fork. Dispatch with
+  # `ref` set to the tag name so `GITHUB_REF_NAME` stays the version.
+  workflow_dispatch:
 
 permissions:
   contents: write
